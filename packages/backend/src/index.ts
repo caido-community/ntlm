@@ -68,6 +68,7 @@ const ntlm = async (sdk: SDK, request: RequestSpecRaw) => {
     spec.setHeader("Host", `${request.getHost()}:${request.getPort()}`);
     spec.setHeader("Connection", "keep-alive");
     spec.setHeader("Authorization", type1Message);
+    spec.setHeader("Content-Length", "0");
     sdk.console.log(
       `Sending request: ${Buffer.from(spec.getRaw().getRaw()).toString(
         "ascii",
