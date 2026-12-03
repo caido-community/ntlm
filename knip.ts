@@ -5,6 +5,7 @@ const config: RawConfigurationOrFn = {
     ".": {
       entry: ["caido.config.ts", "eslint.config.mjs"],
       ignoreBinaries: ["dev"],
+      ignoreDependencies: ["tailwindcss"],
     },
     "packages/backend": {
       entry: ["src/index.ts"],
@@ -14,6 +15,7 @@ const config: RawConfigurationOrFn = {
     "packages/frontend": {
       entry: ["src/index.ts"],
       project: ["src/**/*.{ts,tsx,vue}"],
+      ignoreDependencies: ["@caido/tokens"],
     },
     "packages/server": {
       entry: ["src/index.ts"],
