@@ -50,6 +50,7 @@ const handleRemoveRule = async (index: number) => {
         <template #body="{ data, index }">
           <ToggleSwitch
             :model-value="data.enabled"
+            aria-label="Enabled"
             @update:model-value="handleToggleRule(index)"
           />
         </template>
