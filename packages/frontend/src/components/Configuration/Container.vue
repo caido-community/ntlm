@@ -49,11 +49,11 @@ const handleAddAsUpstream = (rule: RuleConfig) => {
 <template>
   <div class="flex flex-col gap-4">
     <div class="flex justify-between items-center">
-      <h3 class="text-lg font-semibold">Rules</h3>
-      <Button label="Add Rule" @click="handleAddRule" />
+      <h3 class="text-heading font-bold">Rules</h3>
+      <Button label="Add Rule" icon="fas fa-plus" @click="handleAddRule" />
     </div>
 
-    <div v-if="store.config.rules.length === 0" class="text-gray-500">
+    <div v-if="store.config.rules.length === 0" class="text-fg-subtle">
       No rules configured. Click "Add Rule" to get started.
     </div>
 

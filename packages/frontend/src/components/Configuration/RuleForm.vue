@@ -2,12 +2,17 @@
 import Button from "primevue/button";
 import Dialog from "primevue/dialog";
 import InputText from "primevue/inputtext";
+import Textarea from "primevue/textarea";
 import { computed, ref, watch } from "vue";
 
 import type { RuleConfig } from "@/types";
 import { emptyRule } from "@/utils";
 
-const props = defineProps<{
+const {
+  modelValue,
+  rule = undefined,
+  index = undefined,
+} = defineProps<{
   modelValue: boolean;
   rule?: RuleConfig;
   index?: number;
@@ -19,7 +24,7 @@ const emit = defineEmits<{
 }>();
 
 const isOpen = computed({
-  get: () => props.modelValue,
+  get: () => modelValue,
   set: (value) => emit("update:modelValue", value),
 });
 
@@ -57,7 +62,7 @@ const populateForm = (rule?: RuleConfig) => {
 };
 
 watch(
-  () => props.rule,
+  () => rule,
   (rule) => {
     if (isOpen.value) {
       populateForm(rule);
@@ -70,7 +75,7 @@ watch(
   () => isOpen.value,
   (open) => {
     if (open) {
-      populateForm(props.rule);
+      populateForm(rule);
     } else {
       resetForm();
     }
@@ -89,7 +94,7 @@ const handleSave = () => {
       .map((line) => line.trim())
       .filter((line) => line !== ""),
   };
-  emit("save", rule, props.index);
+  emit("save", rule, index);
   isOpen.value = false;
 };
 
@@ -107,7 +112,7 @@ const handleCancel = () => {
   >
     <div class="space-y-4">
       <div>
-        <label class="block text-sm font-medium mb-1">Name</label>
+        <label class="block text-caption font-medium mb-1">Name</label>
         <InputText
           v-model="formData.name"
           placeholder="Rule name"
@@ -117,7 +122,7 @@ const handleCancel = () => {
 
       <div class="grid grid-cols-2 gap-3">
         <div>
-          <label class="block text-sm font-medium mb-1">Username</label>
+          <label class="block text-caption font-medium mb-1">Username</label>
           <InputText
             v-model="formData.credentials.username"
             placeholder="Username"
@@ -125,7 +130,7 @@ const handleCancel = () => {
           />
         </div>
         <div>
-          <label class="block text-sm font-medium mb-1">Password</label>
+          <label class="block text-caption font-medium mb-1">Password</label>
           <InputText
             v-model="formData.credentials.password"
             type="password"
@@ -136,24 +141,24 @@ const handleCancel = () => {
       </div>
 
       <div>
-        <label class="block text-sm font-medium mb-1"
+        <label class="block text-caption font-medium mb-1"
           >Allow List (glob patterns, one per line)</label
         >
-        <textarea
+        <Textarea
           v-model="allowListText"
-          class="w-full p-2 border border-surface-600 rounded bg-surface-800 text-surface-100"
+          class="w-full"
           placeholder="*.example.com&#10;*.test.com"
           rows="3"
         />
       </div>
 
       <div>
-        <label class="block text-sm font-medium mb-1"
+        <label class="block text-caption font-medium mb-1"
           >Deny List (glob patterns, one per line)</label
         >
-        <textarea
+        <Textarea
           v-model="denyListText"
-          class="w-full p-2 border border-surface-600 rounded bg-surface-800 text-surface-100"
+          class="w-full"
           placeholder="*.blocked.com&#10;*.forbidden.com"
           rows="3"
         />
